@@ -5,7 +5,7 @@ A responsive public-facing portal for the Shoreline District Emergency Response:
 ## Public sections
 
 - Overview and community information
-- Departments: Law Enforcement, Fire & Rescue, Emergency Medical Services, Civilian Operations, Sheriff's Office and Communications
+- Community information and announcements (division details are maintained in Discord)
 - Roleplay sessions and scheduling information
 - Application instructions
 - Community announcements
