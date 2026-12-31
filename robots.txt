@@ -1,5 +1,5 @@
 # Shoreline District — GitHub Pages project site
 User-agent: *
-Allow: /shoreline-district-dashboard/
+Allow: /
 
 Sitemap: https://shorelinedistrict.github.io/shoreline-district-dashboard/sitemap.xml
