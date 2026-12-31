@@ -30,12 +30,35 @@ jobs:
       - name: Minify CSS
         run: npx --yes clean-css-cli@5.6.3 styles.css -o styles.min.css
 
-      - name: Commit optimized assets
+      - name: Fingerprint optimized assets and update HTML
+        run: |
+          JS_HASH=$(sha256sum app.min.js | cut -c1-12)
+          CSS_HASH=$(sha256sum styles.min.css | cut -c1-12)
+          mv app.min.js "app.$JS_HASH.min.js"
+          mv styles.min.css "styles.$CSS_HASH.min.css"
+          python - "$JS_HASH" "$CSS_HASH" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          js_hash, css_hash = sys.argv[1], sys.argv[2]
+          for path in Path(".").rglob("*.html"):
+              if ".git" in path.parts:
+                  continue
+              text = path.read_text(encoding="utf-8")
+              text = re.sub(r'app(?:\.[a-f0-9]{12})?\.min\.js|app\.js',
+                            f'app.{js_hash}.min.js', text)
+              text = re.sub(r'styles(?:\.[a-f0-9]{12})?\.min\.css|styles\.css',
+                            f'styles.{css_hash}.min.css', text)
+              path.write_text(text, encoding="utf-8")
+          PY
+          rm -f app.min.js styles.min.css
+      - name: Commit optimized assets and HTML references
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app.min.js styles.min.css
+          git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Build minified static assets"
+            git commit -m "Build fingerprinted minified assets"
             git push
           fi
