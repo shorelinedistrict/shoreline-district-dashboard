@@ -194,3 +194,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline-color:#a9cce2}
 .not-found-shell>p:not(.eyebrow){max-width:460px;color:#a2adb5;font-size:13px;line-height:1.8}
 .not-found-shell>div{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .not-found-code{margin-top:75px;color:#64717a;font-size:8px;letter-spacing:1.5px}
+
+/* SEO content additions: FAQ layout and descriptive homepage brand visual */
+.hero-brand-image{position:absolute;z-index:1;right:3.5%;top:50%;width:min(39%,460px);height:auto;transform:translateY(-50%);border:1px solid #ffffff20;border-radius:15px;box-shadow:0 22px 65px #0009;opacity:.88}
+.hero-content{position:relative;z-index:2;max-width:62%}
+.faq-section{margin:42px 0 10px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.faq-card{padding:19px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#14181c,#0b0d0f)}
+.faq-card h3{margin:0 0 9px;font:600 14px 'Space Grotesk',sans-serif;color:#f0f3f5}
+.faq-card p{margin:0;color:#a2adb5;font-size:11px;line-height:1.85}
+.faq-card a{display:inline-block;margin-top:10px;color:#c4d9e8;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.hero-brand-image{position:relative;top:auto;right:auto;transform:none;width:min(100%,440px);margin:8px auto 0;opacity:.78}.hero-content{max-width:100%}.faq-grid{grid-template-columns:1fr}}
