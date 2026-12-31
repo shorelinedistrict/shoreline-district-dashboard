@@ -1,0 +1,31 @@
+/* Search and navigation controls, kept separate from the core visual theme. */
+.portal-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(220px, 23vw);
+  height: 35px;
+  padding: 0 10px;
+  color: #aaa;
+  background: #101010;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.portal-search > span { flex: 0 0 auto; font-size: 17px; line-height: 1; }
+.portal-search input {
+  width: 100%; min-width: 0; padding: 0; color: var(--text);
+  background: transparent; border: 0; outline: 0;
+  font: 10px "DM Sans", sans-serif;
+}
+.portal-search input:focus-visible {
+  outline: 2px solid var(--accent, #55d8f2); outline-offset: 3px; border-radius: 2px;
+}
+.portal-search input::placeholder { color: #888; }
+body.sidebar-collapsed .nav-text { display: none; }
+body.sidebar-collapsed .nav-link { justify-content: center; }
+body.sidebar-collapsed .nav-link > span:first-child { width: auto; }
+@media (max-width: 760px) {
+  .portal-search { width: min(145px, 35vw); height: 32px; }
+  .top-actions { gap: 8px; }
+}
+@media (max-width: 390px) { .portal-search { width: 110px; } }
