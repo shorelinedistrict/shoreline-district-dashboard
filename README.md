@@ -41,8 +41,8 @@ Then visit `http://localhost:8000`.
 
 - No login, account creation or Discord OAuth is required.
 - This is a static public information portal; it does not submit or store applications.
-- Current openings, live session schedules, staff assignments and official policies should be confirmed through the official Discord server.
-- Replace generic Discord links with the official Shoreline District invite before launch.
+- Mass-hiring roles and application instructions are published in the official Discord. Live session schedules, staff assignments and official policies should also be confirmed there.
+- Official Shoreline District Discord: https://discord.gg/c3Ujsnmeg9.
 - Vehicle gallery illustrations are interface previews, not photographs of confirmed in-game fleet designs.
 - No private member records or staff-only information are displayed.
 
