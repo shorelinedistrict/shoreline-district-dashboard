@@ -5,4 +5,7 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url><loc>https://shorelinedistrict.github.io/shoreline-district-dashboard/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://shorelinedistrict.github.io/shoreline-district-dashboard/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://shorelinedistrict.github.io/shoreline-district-dashboard/cookies.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
