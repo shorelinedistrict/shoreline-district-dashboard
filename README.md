@@ -16,7 +16,7 @@ A responsive public-facing portal for the Shoreline District Emergency Response:
 
 ## Interface
 
-The portal uses a dark navy, graphite and cyan design system with responsive layouts, layered surfaces, subtle grid detailing, refined typography, and a collapsible desktop navigation rail. On smaller screens, navigation becomes a dismissible slide-out drawer. Search supports finding portal sections.
+The portal uses a monochrome black-and-white design system with responsive layouts, layered surfaces, refined typography, keyboard-visible focus states, reduced-motion support, and a collapsible desktop navigation rail. On smaller screens, navigation becomes a dismissible slide-out drawer. Search supports finding portal sections.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ Then visit `http://localhost:8000`.
 3. Select branch `main` and folder `/(root)`, then save.
 4. The project site URL is:
 
-   `https://masonfreitasdev.github.io/shoreline-district-dashboard/`
+   `https://shorelinedistrict.github.io/shoreline-district-dashboard/`
 
 ## Public-site behavior
 
