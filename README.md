@@ -9,14 +9,13 @@ A responsive public-facing portal for the Shoreline District Emergency Response:
 - Roleplay sessions and scheduling information
 - Application instructions
 - Community announcements
-- Vehicle gallery interface previews
 - Community resources and department guide index
 - Community standards and server rules
 - Staff and community information
 
 ## Interface
 
-The portal uses a monochrome black-and-white design system with responsive layouts, layered surfaces, refined typography, keyboard-visible focus states, reduced-motion support, and a collapsible desktop navigation rail. On smaller screens, navigation becomes a dismissible slide-out drawer. Search supports finding portal sections.
+The portal uses a dark navy, metallic and cyan visual system with responsive layouts, layered surfaces, refined typography, keyboard-visible focus states, reduced-motion support, and a collapsible desktop navigation rail. On smaller screens, navigation becomes a dismissible slide-out drawer. Search supports finding portal sections.
 
 ## Run locally
 
@@ -49,7 +48,8 @@ Then visit `http://localhost:8000`.
 ## Project files
 
 - `index.html` — page content and structure
-- `styles.css` — responsive visual system and layout
-- `app.js` — page navigation, mobile drawer, desktop collapse and search
+- `styles.49f1b92ce254.min.css` — production responsive visual system and layout
+- `app.26a7f4cbfa3e.min.js` — production page navigation, mobile drawer, desktop collapse and search
+- `styles.css` and `app.js` — unminified working source files
 
 © 2026 Shoreline District Roleplay. Independent community portal; not an official Roblox or ER:LC website.
