@@ -49,7 +49,16 @@ Then visit `http://localhost:8000`.
 
 - `index.html` — page content and structure
 - `styles.49f1b92ce254.min.css` — production responsive visual system and layout
-- `app.26a7f4cbfa3e.min.js` — production page navigation, mobile drawer, desktop collapse and search
-- `styles.css` and `app.js` — unminified working source files
+- `app.js` — application entry point and feature initialization
+- `navigation.js` — URL routing, page state and active navigation
+- `search.js` — indexed portal search
+- `ui.js` — toast notifications, navigation controls and shared UI helpers
+- `portal-controls.css` — isolated search and navigation-control styling
+- `styles.49f1b92ce254.min.css` — primary production visual system
 
 © 2026 Shoreline District Roleplay. Independent community portal; not an official Roblox or ER:LC website.
+
+
+## Frontend architecture
+
+The dashboard uses native browser ES modules and has no framework or runtime dependency. The HTML loads `app.js` as a module; that entry point composes focused modules for routing, search and shared UI behavior. Keep feature logic in its matching module rather than adding unrelated behavior to the entry point. The browser loads these files directly from GitHub Pages.
