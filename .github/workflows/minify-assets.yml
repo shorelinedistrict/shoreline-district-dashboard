@@ -1,0 +1,41 @@
+name: Minify static assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "styles.css"
+      - ".github/workflows/minify-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  minify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Minify JavaScript
+        run: npx --yes terser@5.44.0 app.js --compress --mangle --output app.min.js
+
+      - name: Minify CSS
+        run: npx --yes clean-css-cli@5.6.3 styles.css -o styles.min.css
+
+      - name: Commit optimized assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app.min.js styles.min.css
+          if ! git diff --cached --quiet; then
+            git commit -m "Build minified static assets"
+            git push
+          fi
