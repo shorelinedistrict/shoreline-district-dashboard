@@ -90,3 +90,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fff;
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Accessibility and navigation refinements */
+.skip-link{position:fixed;z-index:100;top:10px;left:10px;padding:11px 15px;background:#fff;color:#050505;border-radius:7px;font-weight:800;transform:translateY(-160%);transition:transform .15s}
+.skip-link:focus{transform:translateY(0)}
+.page[aria-hidden="true"]{display:none}
+.page[aria-hidden="false"]{display:block}
+.nav-link:focus-visible,.btn:focus-visible,.quick-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:760px){.mobile-menu{min-width:40px;min-height:40px}}
