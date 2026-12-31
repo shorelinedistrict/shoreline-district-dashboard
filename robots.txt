@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shorelinedistrict.github.io/shoreline-district-dashboard/sitemap.xml
