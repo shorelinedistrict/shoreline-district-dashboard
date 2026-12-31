@@ -1,37 +1,59 @@
-# Shoreline District Dashboard
+# Shoreline District — Public Community Dashboard
 
-A responsive, premium-style community portal for the **Shoreline District** ER:LC roleplay server. Built with plain HTML, CSS, and JavaScript for free GitHub Pages hosting.
+A responsive, public-facing portal for the **Shoreline District** ER:LC roleplay community. Built with plain HTML, CSS and JavaScript for free GitHub Pages hosting.
 
-## Features
-- Responsive navigation and mobile sidebar.
-- Overview page with community status, quick links, and district updates.
-- Department directory: Law Enforcement, Fire & Rescue, EMS, and Civilian Operations.
-- Roleplay session information and application instructions.
-- Announcements, starter community rules, and staff directory placeholder.
-- PBR-inspired visual treatment using layered glass, brushed-metal gradients, machined borders, specular highlights, and subtle grid detailing.
-- No build process, paid hosting, or package installation required.
+## Public pages
+
+- **Overview** — community introduction, quick links and general information.
+- **Departments** — Law Enforcement, Sheriff's Office, Fire & Rescue, EMS, Communications and Civilian Operations.
+- **Roleplay sessions** — schedule information and session notices.
+- **Applications** — instructions for applying through the official community process.
+- **Announcements** — public community notices.
+- **Vehicle gallery** — original interface illustrations ready to be replaced with approved in-game screenshots.
+- **Resources** — index for department SOPs, handbooks and guides.
+- **Community** — member participation and support information.
+- **Server rules** — starter community standards.
+- **Staff team** — staff directory placeholder until names and roles are confirmed.
+
+## Design
+
+The interface uses a dark navy and graphite palette with PBR-inspired visual treatments: brushed-metal gradients, layered glass, machined edges, subtle grain, carbon-like surfaces, specular highlights, cyan accent lighting, and responsive motion. It is a CSS/SVG web interface, not a real-time 3D renderer.
 
 ## Run locally
+
 Open `index.html` in a browser, or run:
+
 ```bash
 python3 -m http.server 8000
 ```
+
 Then visit `http://localhost:8000`.
 
-## GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Select **Deploy from a branch**.
-3. Choose **main** and **/(root)**, then save.
-4. The expected site address is `https://masonfreitasdev.github.io/shoreline-district-dashboard/`.
+## Publish with GitHub Pages
 
-## Important
-This is currently a public informational front end. It does not authenticate Discord users, access ER:LC live data, process applications, or perform moderation actions. The portal intentionally avoids displaying invented live server data.
+1. Open this repository's **Settings → Pages**.
+2. Choose **Deploy from a branch**.
+3. Select the `main` branch and `/(root)`, then save.
+4. GitHub Pages will publish the public site at:
 
-A real staff dashboard requires a trusted backend for Discord OAuth2, server-side permission checks, secure storage, audit logging, and validated API endpoints. **Never place a Discord bot token, client secret, session secret, or other credentials in browser JavaScript or a public GitHub repository.**
+   `https://masonfreitasdev.github.io/shoreline-district-dashboard/`
 
-## Files
-- `index.html` — portal pages and content
-- `assets/css/style.css` — responsive design system
+## Public-site behavior
+
+- No login, Discord OAuth, account creation or sign-in is required.
+- The portal does not expose private member records or staff-only information.
+- Applications, session announcements, current openings and official documents should be linked only after the community publishes confirmed details.
+- Gallery vehicle shapes are interface illustrations, not claims about finalized in-game fleet designs.
+- No fake member counts, live player counts, activity metrics or online server status are presented.
+
+## Connecting community information
+
+For now, the portal is a static public website. Replace the placeholder Discord links with the official invite when ready, and add approved document links or screenshots to the relevant pages. A public site can display published information without a login; any future action that modifies Discord server data would need a separately secured bot integration.
+
+## Project structure
+
+- `index.html` — public pages and content
+- `assets/css/style.css` — responsive design system and material styling
 - `assets/js/app.js` — page navigation and mobile menu
 
 © 2026 Shoreline District Roleplay.
