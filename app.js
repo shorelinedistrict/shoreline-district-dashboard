@@ -1,6 +1,5 @@
 (() => {
   const body = document.body;
-  const sidebar = document.getElementById('sidebar');
   const menu = document.getElementById('menuToggle');
   const crumb = document.getElementById('crumb');
   const pages = [...document.querySelectorAll('.page')];
@@ -15,11 +14,26 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
+  // Wrap each navigation label so the compact desktop rail can hide text cleanly.
+  links.forEach(link => {
+    if (link.querySelector('.nav-text')) return;
+    const label = [...link.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim();
+    [...link.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).forEach(node => node.remove());
+    if (label) {
+      const span = document.createElement('span');
+      span.className = 'nav-text';
+      span.textContent = label;
+      link.appendChild(span);
+    }
+  });
+  const style = document.createElement('style');
+  style.textContent = 'body.sidebar-collapsed .nav-text{display:none}body.sidebar-collapsed .nav-link{justify-content:center}body.sidebar-collapsed .nav-link>span:first-child{width:auto}';
+  document.head.appendChild(style);
+
   function titleFor(page) {
     const link = links.find(item => item.dataset.page === page);
-    if (link) return link.textContent.trim();
-    const section = document.getElementById('page-' + page);
-    return section?.dataset.title || page;
+    if (link) return link.querySelector('.nav-text')?.textContent.trim() || page;
+    return document.getElementById('page-' + page)?.dataset.title || page;
   }
   function showPage(page, updateHash = true) {
     const target = document.getElementById('page-' + page);
@@ -33,13 +47,10 @@
     });
     if (crumb) crumb.textContent = titleFor(page);
     body.classList.remove('mobile-open');
-    if (updateHash) {
-      const next = page === 'overview' ? location.pathname + location.search : '#' + page;
-      history.replaceState(null, '', next);
-    }
+    if (updateHash) history.replaceState(null, '', page === 'overview' ? location.pathname + location.search : '#' + page);
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
-  // Create a real overlay so the mobile drawer can be dismissed without covering content.
+
   const overlay = document.createElement('div');
   overlay.className = 'sidebar-overlay';
   overlay.setAttribute('aria-hidden', 'true');
@@ -47,66 +58,45 @@
   overlay.addEventListener('click', () => body.classList.remove('mobile-open'));
 
   menu?.addEventListener('click', () => {
-    if (window.matchMedia('(max-width: 760px)').matches) {
-      body.classList.toggle('mobile-open');
-    } else {
-      body.classList.toggle('sidebar-collapsed');
-    }
+    if (window.matchMedia('(max-width: 760px)').matches) body.classList.toggle('mobile-open');
+    else body.classList.toggle('sidebar-collapsed');
   });
 
   document.addEventListener('click', event => {
     const jump = event.target.closest('[data-go]');
-    if (jump) {
-      event.preventDefault();
-      showPage(jump.dataset.go);
-      return;
-    }
+    if (jump) { event.preventDefault(); showPage(jump.dataset.go); return; }
     const nav = event.target.closest('.nav-link[data-page]');
-    if (nav) {
-      event.preventDefault();
-      showPage(nav.dataset.page);
-    }
+    if (nav) { event.preventDefault(); showPage(nav.dataset.page); }
   });
 
-  // Add a compact search control to the top bar. It searches the page titles and section text.
   const topbar = document.querySelector('.topbar');
   if (topbar && !document.getElementById('portalSearch')) {
     const search = document.createElement('label');
     search.className = 'portal-search';
     search.innerHTML = '<span aria-hidden="true">⌕</span><input id="portalSearch" type="search" placeholder="Search portal…" aria-label="Search portal">';
-    const style = document.createElement('style');
-    style.textContent = '.portal-search{height:35px;width:min(220px,23vw);display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#101c27;color:#7e99a9}.portal-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:10px "DM Sans",sans-serif}.portal-search input::placeholder{color:#718696}@media(max-width:760px){.portal-search{width:min(145px,35vw);height:32px}.top-actions{gap:8px}}@media(max-width:390px){.portal-search{width:110px}}';
-    document.head.appendChild(style);
-    const actions = topbar.querySelector('.top-actions');
-    topbar.insertBefore(search, actions || null);
-    const input = search.querySelector('input');
-    input.addEventListener('keydown', event => {
+    const searchStyle = document.createElement('style');
+    searchStyle.textContent = '.portal-search{height:35px;width:min(220px,23vw);display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#101c27;color:#7e99a9}.portal-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:10px "DM Sans",sans-serif}.portal-search input::placeholder{color:#718696}@media(max-width:760px){.portal-search{width:min(145px,35vw);height:32px}.top-actions{gap:8px}}@media(max-width:390px){.portal-search{width:110px}}';
+    document.head.appendChild(searchStyle);
+    topbar.insertBefore(search, topbar.querySelector('.top-actions'));
+    search.querySelector('input').addEventListener('keydown', event => {
       if (event.key !== 'Enter') return;
-      const query = input.value.trim().toLowerCase();
+      const query = event.target.value.trim().toLowerCase();
       if (!query) return;
       const match = pages.find(section => {
-        const heading = (section.dataset.title || section.querySelector('h1')?.textContent || '').toLowerCase();
-        const navName = titleFor(section.id.replace('page-', '')).toLowerCase();
-        return heading.includes(query) || navName.includes(query) || query.split(/\\s+/).some(word => word.length > 2 && (heading.includes(word) || navName.includes(word)));
+        const name = (section.dataset.title || section.querySelector('h1')?.textContent || '').toLowerCase();
+        return name.includes(query) || query.split(/\s+/).some(word => word.length > 2 && name.includes(word));
       });
       if (match) showPage(match.id.replace('page-', ''));
       else notify('No matching section found. Try departments, applications, sessions or rules.');
-      input.blur();
+      event.target.blur();
     });
   }
 
-  // The portal is public and static: application submissions and live Discord data are not stored here.
-  const discordLinks = document.querySelectorAll('a[href="https://discord.com/"]');
-  discordLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      notify('Replace the generic Discord link with your official Shoreline District invite when it is ready.');
-    });
+  document.querySelectorAll('a[href="https://discord.com/"]').forEach(link => {
+    link.addEventListener('click', () => notify('Replace the generic Discord link with your official Shoreline District invite when it is ready.'));
   });
 
   const initial = location.hash.replace('#', '');
   showPage(document.getElementById('page-' + initial) ? initial : 'overview', false);
-
-  window.addEventListener('keydown', event => {
-    if (event.key === 'Escape') body.classList.remove('mobile-open');
-  });
+  window.addEventListener('keydown', event => { if (event.key === 'Escape') body.classList.remove('mobile-open'); });
 })();
